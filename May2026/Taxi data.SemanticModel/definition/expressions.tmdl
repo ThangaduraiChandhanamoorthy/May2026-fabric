@@ -1,0 +1,11 @@
+expression 'DirectLake - Dev_Bronze' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/97b6ba51-8fb9-4a53-9ce9-46cbb87c0047/86d7c885-dc84-4bd7-b561-73f70891ebbd", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: 17dcbfb1-c45e-4543-a610-104fb1287128
+
+	annotation PBI_IncludeFutureArtifacts = False
+
+	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[sample_delta]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[population_2026]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[green_tripdata_2022]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[green_tripdata_2021]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[green_tripdata_2020]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[green_tripdata_2019]"}},"objectType":"Table"}]
+

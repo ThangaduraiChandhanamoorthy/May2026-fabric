@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Eventstream",
+    "displayName": "KQL"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d4e1b706-40d0-91d5-493c-8e35787a5e7c"
+  }
+}

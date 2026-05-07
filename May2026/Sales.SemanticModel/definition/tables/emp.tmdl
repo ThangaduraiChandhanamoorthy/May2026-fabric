@@ -1,0 +1,45 @@
+table emp
+	lineageTag: 888a4100-26ef-4f38-aadb-9e5b57ec4b6e
+	sourceLineageTag: [dbo].[emp]
+
+	column empno
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ff8be200-ccda-47f6-bd0c-0debf9534bcb
+		sourceLineageTag: empno
+		summarizeBy: sum
+		sourceColumn: empno
+
+		annotation SummarizationSetBy = Automatic
+
+	column empname
+		dataType: string
+		sourceProviderType: varchar(100)
+		lineageTag: 7b578c49-ef56-4d3d-b0f1-efab28957615
+		sourceLineageTag: empname
+		summarizeBy: none
+		sourceColumn: empname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dop
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 6985b36b-a544-4e5e-a0af-1794d21228bb
+		sourceLineageTag: Dop
+		summarizeBy: none
+		sourceColumn: Dop
+
+		annotation SummarizationSetBy = Automatic
+
+	partition emp = entity
+		mode: directLake
+		source
+			entityName: emp
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

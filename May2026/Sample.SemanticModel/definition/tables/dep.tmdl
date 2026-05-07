@@ -1,0 +1,37 @@
+table dep
+	lineageTag: 9b9a719e-2030-4cc6-bbe0-8c729c73d178
+	sourceLineageTag: [dbo].[dep]
+
+	column Depno
+		dataType: string
+		lineageTag: 1af67cf0-1dd3-45f7-8c91-9a48815c42b4
+		sourceLineageTag: Depno
+		summarizeBy: none
+		sourceColumn: Depno
+
+		annotation SummarizationSetBy = Automatic
+
+	column Depname
+		dataType: string
+		lineageTag: bca21e31-018d-453b-ad4b-3586b8248bd5
+		sourceLineageTag: Depname
+		summarizeBy: none
+		sourceColumn: Depname
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		lineageTag: 6ad98ce1-ba28-42ac-8d76-6c2a819e7575
+		sourceLineageTag: Location
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dep = entity
+		mode: directLake
+		source
+			entityName: dep
+			expressionSource: 'DirectLake - Bronze_Layer'
+

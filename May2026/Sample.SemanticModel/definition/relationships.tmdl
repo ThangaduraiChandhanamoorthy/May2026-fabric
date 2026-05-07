@@ -1,0 +1,8 @@
+relationship 6c7a7c16-f1fe-cb2b-2925-7ef31b4cf35a
+	fromColumn: green_tripdata_2017.DOLocationID
+	toColumn: green_tripdata_2018.DOLocationID
+
+relationship cca7cfd5-064e-f61f-a4bd-dfe8779b9c56
+	fromColumn: green_tripdata_2018.DOLocationID
+	toColumn: green_tripdata_2019.DOLocationID
+

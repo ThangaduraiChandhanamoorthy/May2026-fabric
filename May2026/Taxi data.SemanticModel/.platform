@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Taxi data"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ad3b7dba-8a0f-8729-4b57-d1b6a6a3c797"
+  }
+}

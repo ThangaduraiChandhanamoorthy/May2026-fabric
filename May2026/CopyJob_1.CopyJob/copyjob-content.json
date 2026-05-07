@@ -1,0 +1,625 @@
+{
+  "properties": {
+    "jobMode": "Batch",
+    "source": {
+      "type": "LakehouseTable",
+      "connectionSettings": {
+        "type": "Lakehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "0891ebbd-73f7-b561-4bd7-dc8486d7c885",
+          "rootFolder": "Tables"
+        }
+      }
+    },
+    "destination": {
+      "type": "LakehouseTable",
+      "connectionSettings": {
+        "type": "Lakehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "1cc1f2b6-62e4-995a-480e-95078ebc821f",
+          "rootFolder": "Tables"
+        }
+      }
+    },
+    "policy": {
+      "timeout": "0.12:00:00",
+      "retry": 0
+    }
+  },
+  "activities": [
+    {
+      "id": "aab9c1a8-3b37-43e7-930f-a6d0393de288",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "table": "green_tripdata_2017"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "table": "green_tripdata_2017"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        },
+        "auditColumns": [
+          {
+            "name": "UpdateTime",
+            "value": "$$NOW"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bdc4664a-85e7-4e74-a211-028fe665ee01",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "table": "green_tripdata_2018"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "table": "green_tripdata_2018"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "VendorID",
+                "type": "Int64",
+                "physicalType": "long"
+              },
+              "destination": {
+                "name": "VendorID",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "lpep_pickup_datetime",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "lpep_pickup_datetime",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "lpep_dropoff_datetime",
+                "type": "DateTime",
+                "physicalType": "timestamp"
+              },
+              "destination": {
+                "name": "lpep_dropoff_datetime",
+                "physicalType": "timestamp"
+              }
+            },
+            {
+              "source": {
+                "name": "store_and_fwd_flag",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "store_and_fwd_flag",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "RatecodeID",
+                "type": "Int64",
+                "physicalType": "long"
+              },
+              "destination": {
+                "name": "RatecodeID",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "PULocationID",
+                "type": "Int64",
+                "physicalType": "long"
+              },
+              "destination": {
+                "name": "PULocationID",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "DOLocationID",
+                "type": "Int64",
+                "physicalType": "long"
+              },
+              "destination": {
+                "name": "DOLocationID",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "passenger_count",
+                "type": "Int64",
+                "physicalType": "long"
+              },
+              "destination": {
+                "name": "passenger_count",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "trip_distance",
+                "type": "Double",
+                "physicalType": "double"
+              },
+              "destination": {
+                "name": "trip_distance",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "fare_amount",
+                "type": "Double",
+                "physicalType": "double"
+              },
+              "destination": {
+                "name": "fare_amount",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "extra",
+                "type": "Double",
+                "physicalType": "double"
+              },
+              "destination": {
+                "name": "extra",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "mta_tax",
+                "type": "Double",
+                "physicalType": "double"
+              },
+              "destination": {
+                "name": "mta_tax",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "tip_amount",
+                "type": "Double",
+                "physicalType": "double"
+              },
+              "destination": {
+                "name": "tip_amount",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "tolls_amount",
+                "type": "Double",
+                "physicalType": "double"
+              },
+              "destination": {
+                "name": "tolls_amount",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "ehail_fee",
+                "type": "Double",
+                "physicalType": "double"
+              },
+              "destination": {
+                "name": "ehail_fee",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "improvement_surcharge",
+                "type": "Double",
+                "physicalType": "double"
+              },
+              "destination": {
+                "name": "improvement_surcharge",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "total_amount",
+                "type": "Double",
+                "physicalType": "double"
+              },
+              "destination": {
+                "name": "total_amount",
+                "physicalType": "double"
+              }
+            },
+            {
+              "source": {
+                "name": "payment_type",
+                "type": "Int64",
+                "physicalType": "long"
+              },
+              "destination": {
+                "name": "payment_type",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "trip_type",
+                "type": "Int64",
+                "physicalType": "long"
+              },
+              "destination": {
+                "name": "trip_type",
+                "physicalType": "long"
+              }
+            },
+            {
+              "source": {
+                "name": "source_file",
+                "type": "String",
+                "physicalType": "string"
+              },
+              "destination": {
+                "name": "source_file",
+                "physicalType": "string"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "15b87555-7552-44e9-a309-49467a5009ba",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "table": "green_tripdata_2019"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "table": "green_tripdata_2019"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "5a36597d-7e6f-42dd-9ced-45a37faa2e5a",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "table": "green_tripdata_2020"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "table": "green_tripdata_2020"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "79331ae6-cb7c-4ddb-9687-e87b78ceb4c1",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "table": "green_tripdata_2021"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "table": "green_tripdata_2021"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "90078cc4-8279-4cad-a6a3-b6c566390158",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "table": "green_tripdata_2022"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "table": "green_tripdata_2022"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "339bae42-43f9-43a7-99f3-0d35396479b7",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "table": "population"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "table": "population"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "03570d75-ad3a-4d82-a61c-f53eff27f2b3",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "table": "population_2026"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "table": "population_2026"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "1e37fc83-a016-44f8-be39-183460ccb363",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "table": "publicholidays"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "table": "publicholidays"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "cde149cb-88eb-4d14-a635-468378a17e9e",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "table": "sample_csv"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "table": "sample_csv"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "f27ad5d6-a3ea-4579-902b-19f63aa15b96",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "table": "sample_delta"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "table": "sample_delta"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "c63c0bab-f270-4c8d-b9eb-7695fc65053b",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "table": "sample_json"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "table": "sample_json"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    },
+    {
+      "id": "1b5bec82-60f6-4a6a-bdb4-bc2385b24797",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "table": "sample_orc"
+          }
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "table": "sample_orc"
+          },
+          "applyVOrder": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        }
+      }
+    }
+  ]
+}

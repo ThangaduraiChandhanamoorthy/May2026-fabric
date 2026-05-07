@@ -1,0 +1,120 @@
+{
+  "schema_version": 74,
+  "tiles": [
+    {
+      "id": "925087b5-5c24-4647-ad32-52e5db68aef3",
+      "queryRef": {
+        "kind": "query",
+        "queryId": "39505643-629b-4549-8440-daa1258c6825"
+      },
+      "title": "Bycycle Table Preview",
+      "visualType": "table",
+      "pageId": "9f55f1f5-63a3-4425-877b-e3c646369074",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 6,
+        "height": 6
+      },
+      "visualOptions": {}
+    },
+    {
+      "id": "9ca1a7a6-7e3d-4976-9507-fa78ef5903b2",
+      "title": "New Tile",
+      "visualType": "pie",
+      "pageId": "9f55f1f5-63a3-4425-877b-e3c646369074",
+      "layout": {
+        "x": 8,
+        "y": 0,
+        "width": 9,
+        "height": 7
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "3beb1702-8027-47fc-8203-140a8c6e0fa4"
+      },
+      "visualOptions": {
+        "hideLegend": true,
+        "xColumn": null,
+        "multipleYAxes": {
+          "additional": [],
+          "showMultiplePanels": false,
+          "base": {
+            "horizontalLines": [],
+            "yAxisScale": "linear",
+            "yAxisMaximumValue": null,
+            "yAxisMinimumValue": null,
+            "columns": [],
+            "label": "",
+            "id": "-1"
+          }
+        },
+        "yColumns": null,
+        "seriesColumns": null,
+        "anomalyColumns": null,
+        "map__longitudeColumn": null,
+        "map__latitudeColumn": null,
+        "selectedDataOnLoad": {
+          "all": true,
+          "limit": 10
+        }
+      }
+    }
+  ],
+  "baseQueries": [],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "81400f9e-a8bd-4708-9983-791a317d9aa9",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "id": "49758030-e869-4961-9ac2-8dc4b1e61915",
+      "kind": "kusto-trident",
+      "clusterUri": "",
+      "databaseArtifactId": "758d868e-2946-43b7-a642-08ce346f962d",
+      "database": "346f962d-08ce-a642-43b7-2946758d868e",
+      "workspace": "00000000-0000-0000-0000-000000000000",
+      "name": "KQL-Database"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Page 1",
+      "id": "9f55f1f5-63a3-4425-877b-e3c646369074"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "49758030-e869-4961-9ac2-8dc4b1e61915"
+      },
+      "text": "['Bycycle'] | take 10",
+      "id": "39505643-629b-4549-8440-daa1258c6825",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "49758030-e869-4961-9ac2-8dc4b1e61915"
+      },
+      "text": "Bycycle\n|project  BikepointID,Street,No_Bikes\n|limit 10\n|render piechart ",
+      "id": "3beb1702-8027-47fc-8203-140a8c6e0fa4",
+      "usedVariables": []
+    }
+  ]
+}

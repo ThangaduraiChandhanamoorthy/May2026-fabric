@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "Onprem to Fabric"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4102fdc0-98db-8387-454e-3e37df10706a"
+  }
+}

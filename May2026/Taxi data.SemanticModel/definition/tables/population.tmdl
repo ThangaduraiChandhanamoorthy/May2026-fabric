@@ -1,0 +1,38 @@
+table population
+	lineageTag: 3953ad0e-0dbe-4e35-a876-09db42eb29c4
+	sourceLineageTag: [dbo].[population]
+
+	column AA
+		dataType: string
+		lineageTag: e1801d74-51ea-4754-805f-4a0df1e3a132
+		sourceLineageTag: AA
+		summarizeBy: none
+		sourceColumn: AA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Aruba
+		dataType: string
+		lineageTag: 5a49b3a1-eb40-4045-a334-4ddf16179def
+		sourceLineageTag: Aruba
+		summarizeBy: none
+		sourceColumn: Aruba
+
+		annotation SummarizationSetBy = Automatic
+
+	column 180
+		dataType: int64
+		formatString: 0
+		lineageTag: e506d7a9-cd56-4356-ba78-de34b9929963
+		sourceLineageTag: 180
+		summarizeBy: sum
+		sourceColumn: 180
+
+		annotation SummarizationSetBy = Automatic
+
+	partition population = entity
+		mode: directLake
+		source
+			entityName: population
+			expressionSource: 'DirectLake - Dev_Bronze'
+

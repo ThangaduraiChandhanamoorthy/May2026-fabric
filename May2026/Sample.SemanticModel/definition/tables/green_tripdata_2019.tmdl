@@ -1,0 +1,228 @@
+table green_tripdata_2019
+	lineageTag: aeff3030-2eae-4f18-ac0c-9cc8c95dcf48
+	sourceLineageTag: [dbo].[green_tripdata_2019]
+
+	column VendorID
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a12a154-c8db-4b37-a79b-3690bd820528
+		sourceLineageTag: VendorID
+		summarizeBy: none
+		sourceColumn: VendorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column lpep_pickup_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9982c403-4eb4-4cc1-a08f-2407a8dc2281
+		sourceLineageTag: lpep_pickup_datetime
+		summarizeBy: none
+		sourceColumn: lpep_pickup_datetime
+
+		annotation SummarizationSetBy = Automatic
+
+	column lpep_dropoff_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7bc0d6ac-060c-421b-b5ba-ac6545bd464f
+		sourceLineageTag: lpep_dropoff_datetime
+		summarizeBy: none
+		sourceColumn: lpep_dropoff_datetime
+
+		annotation SummarizationSetBy = Automatic
+
+	column store_and_fwd_flag
+		dataType: string
+		lineageTag: d1f6f881-fa29-40dd-b28c-dac29dcb936c
+		sourceLineageTag: store_and_fwd_flag
+		summarizeBy: none
+		sourceColumn: store_and_fwd_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column RatecodeID
+		dataType: int64
+		formatString: 0
+		lineageTag: f171d385-235d-49df-b4d0-e0f348b9121b
+		sourceLineageTag: RatecodeID
+		summarizeBy: none
+		sourceColumn: RatecodeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PULocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a6881d9-d96a-491b-b491-a71d1971dfcc
+		sourceLineageTag: PULocationID
+		summarizeBy: none
+		sourceColumn: PULocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOLocationID
+		dataType: int64
+		formatString: 0
+		lineageTag: b4f32a62-f4e7-445c-bd8f-b572af69394d
+		sourceLineageTag: DOLocationID
+		summarizeBy: none
+		sourceColumn: DOLocationID
+
+		annotation SummarizationSetBy = Automatic
+
+	column passenger_count
+		dataType: int64
+		formatString: 0
+		lineageTag: edd7582f-35bc-4a2a-a162-07fe7b0bef1c
+		sourceLineageTag: passenger_count
+		summarizeBy: none
+		sourceColumn: passenger_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_distance
+		dataType: double
+		lineageTag: dbc4449b-b720-40c0-8b32-b4207c925acd
+		sourceLineageTag: trip_distance
+		summarizeBy: none
+		sourceColumn: trip_distance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fare_amount
+		dataType: double
+		lineageTag: eec088dc-0e05-4fcd-9fb7-9821a7ac8eeb
+		sourceLineageTag: fare_amount
+		summarizeBy: none
+		sourceColumn: fare_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column extra
+		dataType: double
+		lineageTag: 5504ebd8-d914-4064-aa93-3bd6a613deb0
+		sourceLineageTag: extra
+		summarizeBy: none
+		sourceColumn: extra
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mta_tax
+		dataType: double
+		lineageTag: d78b008c-ddc7-4a23-8e53-7bb53adfb91a
+		sourceLineageTag: mta_tax
+		summarizeBy: none
+		sourceColumn: mta_tax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tip_amount
+		dataType: double
+		lineageTag: c5810fd3-efe2-4232-b52d-fe453a80ec02
+		sourceLineageTag: tip_amount
+		summarizeBy: none
+		sourceColumn: tip_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tolls_amount
+		dataType: double
+		lineageTag: cc2cc3f1-883d-4136-978e-0fd67068a54a
+		sourceLineageTag: tolls_amount
+		summarizeBy: none
+		sourceColumn: tolls_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ehail_fee
+		dataType: double
+		lineageTag: 4e78644e-87ca-4a46-a735-4bf1729be137
+		sourceLineageTag: ehail_fee
+		summarizeBy: none
+		sourceColumn: ehail_fee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column improvement_surcharge
+		dataType: double
+		lineageTag: 460b1804-ed78-4bc7-96e9-e77b5792af2a
+		sourceLineageTag: improvement_surcharge
+		summarizeBy: none
+		sourceColumn: improvement_surcharge
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_amount
+		dataType: double
+		lineageTag: 358cd6ca-c585-434b-9269-d3a4e679c902
+		sourceLineageTag: total_amount
+		summarizeBy: none
+		sourceColumn: total_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_type
+		dataType: int64
+		formatString: 0
+		lineageTag: d14c1f4e-5f30-45ba-975c-7e227e4fdd40
+		sourceLineageTag: payment_type
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column trip_type
+		dataType: int64
+		formatString: 0
+		lineageTag: ec3d7697-d44b-4ddf-89fa-e181745cd0d9
+		sourceLineageTag: trip_type
+		summarizeBy: none
+		sourceColumn: trip_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column congestion_surcharge
+		dataType: double
+		lineageTag: 0c6eaf1a-abc3-4dee-a16e-dce8a3132d9f
+		sourceLineageTag: congestion_surcharge
+		summarizeBy: none
+		sourceColumn: congestion_surcharge
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column source_file
+		dataType: string
+		lineageTag: 74e2144e-cc1d-4ebe-afe4-797f726dd8ce
+		sourceLineageTag: source_file
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = Automatic
+
+	partition green_tripdata_2019 = entity
+		mode: directLake
+		source
+			entityName: green_tripdata_2019
+			expressionSource: 'DirectLake - Dev_Bronze'
+
